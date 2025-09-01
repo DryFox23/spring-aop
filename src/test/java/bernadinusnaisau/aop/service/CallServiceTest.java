@@ -1,6 +1,5 @@
 package bernadinusnaisau.aop.service;
 
-import bernadinusnaisau.aop.CallService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +14,7 @@ public class CallServiceTest {
     @Test
     void testCallHelloService() {
         Assertions.assertEquals("Hello Bernad", helloService.sayHello("Bernad"));
+        Assertions.assertEquals("hello Bernad Naisau", helloService.hello("Bernad", "Naisau"));
         Assertions.assertEquals("Bye Bernad", helloService.sayBye("Bernad"));
     }
 }
