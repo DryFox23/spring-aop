@@ -35,4 +35,17 @@ public class LogAspect {
         log.info("Performance Call Service Method: " + (end - start) + " ms");
         return result;
     }
+
+    @Around("callServiceMethod()")
+    public Object callAllServiceMethod(ProceedingJoinPoint joinPoint) throws Throwable {
+        try {
+            log.info("Around Before Call Service Method");
+            return joinPoint.proceed(joinPoint.getArgs());
+        }catch (Throwable throwable){
+            log.info("Error After Call Service Method");
+         throw throwable;
+        }finally {
+            log.info("Around Finally Call Service Method");
+        }
+    }
 }
