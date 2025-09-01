@@ -1,6 +1,7 @@
 package bernadinusnaisau.aop.aspect;
 
 import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
@@ -15,8 +16,10 @@ public class LogAspect {
     }
 
     @Before("callServiceMethod()")
-    public void beforeHelloServiceMethod() {
-        log.info("Before Call Service Method");
+    public void beforeHelloServiceMethod(JoinPoint joinPoint) {
+        String className = joinPoint.getTarget().getClass().getName();
+        String methodName = joinPoint.getSignature().getName();
+        log.info("Before " + className + "." + methodName);
     }
 
     @After("callServiceMethod()")
