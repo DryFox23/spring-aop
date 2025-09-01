@@ -48,4 +48,16 @@ public class LogAspect {
             log.info("Around Finally Call Service Method");
         }
     }
+
+    @Pointcut("execution(* bernadinusnaisau.aop.CallService.*(String))")
+    public void callServiceWithString() {
+    }
+
+    @Before("callServiceWithString()")
+    public void logStringParam(JoinPoint joinPoint) {
+        String value = (String) joinPoint.getArgs()[0];
+        log.info("Call StringParam " + value);
+    }
+
+
 }
