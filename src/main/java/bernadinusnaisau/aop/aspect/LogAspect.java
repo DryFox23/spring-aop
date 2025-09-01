@@ -1,9 +1,8 @@
 package bernadinusnaisau.aop.aspect;
 
 import lombok.extern.slf4j.Slf4j;
-import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
-import org.aspectj.lang.annotation.Pointcut;
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,5 +17,19 @@ public class LogAspect {
     @Before("callServiceMethod()")
     public void beforeHelloServiceMethod() {
         log.info("Before Call Service Method");
+    }
+
+    @After("callServiceMethod()")
+    public void afterCallServiceMethod() {
+        log.info("After Call Service Method");
+    }
+
+    @Around("callServiceMethod()")
+    public Object performanceCallServiceMethod(ProceedingJoinPoint joinPoint) throws Throwable {
+        long start = System.currentTimeMillis();
+        Object result = joinPoint.proceed();
+        long end = System.currentTimeMillis();
+        log.info("Performance Call Service Method: " + (end - start) + " ms");
+        return result;
     }
 }
