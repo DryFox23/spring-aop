@@ -74,6 +74,14 @@ public class LogAspect {
     @Pointcut("pointcutServicePackage() && pointcutServiceBean() && pointcutServiceMethod() && pointcutServiceMethodString()")
     public void pointcutForService(){}
 
+    @Pointcut("execution(* bernadinusnaisau.aop.service.CallService.*(String, String))")
+    public void pointcutServiceUsingParamString(){}
+
+    @After("pointcutServiceUsingParamString() && args(firstname, lastname)")
+    public void executeMethodString(String firstname, String lastname) {
+        log.info("Executing Method String: " + firstname + " " + lastname);
+    }
+
     @Before("pointcutForService()")
     public void logAllPublicServiceMethod(JoinPoint joinPoint) {
         String value = (String) joinPoint.getArgs()[0];
