@@ -16,4 +16,9 @@ public class CallService {
         log.info("Call Bye " + name);
         return "Bye " + name;
     }
+
+    public String hello(String firstName, String lastName) {
+        log.info("hello " + firstName + " " + lastName);
+        return "hello " + firstName + " " + lastName;
+    }
 }
